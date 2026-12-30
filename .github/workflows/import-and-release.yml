@@ -1,0 +1,78 @@
+name: Import source and create release
+
+on:
+  push:
+    paths:
+      - .github/import-trigger
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  import-and-release:
+    runs-on: ubuntu-latest
+    env:
+      SRC_URL: "https://aka.doubaocdn.com/s/m9oK5TTr7f"
+      SKILL_URL: "https://aka.doubaocdn.com/s/YlFCUUKIA4"
+      APK_URL: "https://aka.doubaocdn.com/s/ugdTJdfGcV"
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Download assets
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/assets
+          curl -fL --retry 3 -o /tmp/assets/src.zip "$SRC_URL"
+          curl -fL --retry 3 -o /tmp/assets/skill.zip "$SKILL_URL"
+          curl -fL --retry 3 -o /tmp/assets/app.apk "$APK_URL"
+          unzip -tq /tmp/assets/src.zip
+          unzip -tq /tmp/assets/skill.zip
+          ls -lh /tmp/assets
+
+      - name: Unpack source and skill
+        run: |
+          set -euo pipefail
+          rm -rf android skill /tmp/unpack-src /tmp/unpack-skill
+          mkdir -p /tmp/unpack-src /tmp/unpack-skill skill
+          unzip -q /tmp/assets/src.zip -d /tmp/unpack-src
+          cp -a /tmp/unpack-src/WoduChapterSpider android
+          unzip -q /tmp/assets/skill.zip -d /tmp/unpack-skill
+          cp -a /tmp/unpack-skill/novel-selector-config skill/novel-selector-config
+          ls -la android skill/novel-selector-config
+
+      - name: Commit imported files
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add android skill
+          if git diff --cached --quiet; then
+            echo "No changes to commit"
+          else
+            git commit -m "Import WoduChapterSpider v0.3.1 source and novel-selector-config skill"
+            git push
+          fi
+
+      - name: Create GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          cp /tmp/assets/app.apk WoduChapterSpider-v0.3.1-textbooks.debugs.li.apk
+          cp /tmp/assets/src.zip WoduChapterSpider-v0.3.1-textbooks.debugs.li-src.zip
+          cp /tmp/assets/skill.zip novel-selector-config-skill.zip
+          if gh release view v0.3.1 >/dev/null 2>&1; then
+            gh release upload v0.3.1 \
+              WoduChapterSpider-v0.3.1-textbooks.debugs.li.apk \
+              WoduChapterSpider-v0.3.1-textbooks.debugs.li-src.zip \
+              novel-selector-config-skill.zip --clobber
+          else
+            gh release create v0.3.1 \
+              "WoduChapterSpider-v0.3.1-textbooks.debugs.li.apk#Android APK (debug, textbooks.debugs.li)" \
+              "WoduChapterSpider-v0.3.1-textbooks.debugs.li-src.zip#源码 ZIP" \
+              "novel-selector-config-skill.zip#选择器配置 Skill" \
+              --title "WoduChapterSpider v0.3.1（textbooks.debugs.li）" \
+              --notes-file release-notes-v0.3.1.md
+          fi
