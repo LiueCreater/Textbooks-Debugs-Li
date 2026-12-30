@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<paths>
+    <!-- 分享临时文件位于 cacheDir/exports/ -->
+    <cache-path
+        name="exports"
+        path="exports/" />
+    <files-path
+        name="files"
+        path="." />
+</paths>

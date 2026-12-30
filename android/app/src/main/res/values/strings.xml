@@ -1,0 +1,220 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">章节抓取学习工具</string>
+
+    <!-- 合规同意页 -->
+    <string name="compliance_title">使用前请阅读并同意</string>
+    <string name="compliance_disclaimer_1">1. 本应用仅用于个人学习与技术验证，抓取到的内容仅在本机临时存档，不做任何云端存储。</string>
+    <string name="compliance_disclaimer_2">2. 禁止商用，禁止二次发布、转载，或通过任何渠道传播作品全文；著作权归原作者及平台所有。</string>
+    <string name="compliance_disclaimer_3">3. 请尊重作者的劳动成果，如喜欢作品请通过正版渠道阅读与支持。</string>
+    <string name="compliance_disclaimer_4">4. robots.txt 检查结果仅作为君子协议提示，不构成对站点规则的技术判定；是否继续使用由你自行判断并承担相应责任。</string>
+    <string name="compliance_check_label">我已阅读并同意上述声明</string>
+    <string name="compliance_agree_button">同意并进入</string>
+    <string name="robots_title">robots.txt 检查（仅提示，不阻断）</string>
+    <string name="robots_allowed">站点 robots 未禁止抓取</string>
+    <string name="robots_disallowed">站点 robots 禁止抓取</string>
+    <string name="robots_unknown">无法获取或无法判定 robots 规则</string>
+    <string name="robots_raw_label">规则摘要：</string>
+    <string name="robots_checking">正在检查 robots.txt…</string>
+
+    <!-- 主界面 -->
+    <string name="main_compliance_strip">仅供个人学习与技术验证，禁止商用、转载或传播全文</string>
+    <string name="main_url_hint">章节页 URL，例如 https://www.wodushu.com/read/159403/48009699.html</string>
+    <string name="main_default_url">https://www.wodushu.com/read/159403/48009699.html</string>
+    <string name="main_button_crawl">抓取本章</string>
+    <string name="main_button_catalog">解析目录(辅助)</string>
+    <string name="main_button_selector">选择器配置</string>
+    <string name="main_button_cancel">取消</string>
+    <string name="main_button_export">导出 TXT</string>
+    <string name="main_button_share">分享</string>
+    <string name="main_status_idle">请输入章节页 URL 后开始抓取</string>
+    <string name="main_status_crawling">抓取中…</string>
+    <string name="main_status_catalog">解析目录中…</string>
+    <string name="main_preview_hint">抓取结果将以只读方式在此预览（不含字号/背景/翻页等阅读器功能）</string>
+    <string name="main_result_title">章节标题：%1$s</string>
+    <string name="main_result_words">字数：%1$s</string>
+    <string name="main_result_paragraphs">段落数：%1$s</string>
+    <string name="main_result_pages">分页数：%1$s</string>
+    <string name="main_catalog_title">目录章节（点击回填 URL，不自动抓取）</string>
+    <string name="main_catalog_empty">目录未解析到章节条目</string>
+    <string name="main_rule_fallback_note">未找到该域名的自定义规则，已使用内置 wodushu 规则</string>
+    <string name="main_export_suggested_name">章节_%1$s.txt</string>
+
+    <!-- 错误可读映射（契约 §5.2） -->
+    <string name="err_network">网络异常，请检查连接后重试（已重试 %1$d 次）</string>
+    <string name="err_http">HTTP %1$d：%2$s</string>
+    <string name="err_http_retry_after">（建议 %1$d 秒后重试）</string>
+    <string name="err_selector_miss">选择器未命中，页面结构可能已变更，可在选择器配置中调整</string>
+    <string name="err_empty_content">正文为空，可能选择器不匹配或章节无内容</string>
+    <string name="err_page_limit">章节分页数超过保护上限 50，已停止</string>
+    <string name="err_cancelled">已取消</string>
+    <string name="err_parse">解析失败：%1$s</string>
+    <string name="err_unknown">未知错误：%1$s</string>
+
+    <!-- 选择器配置页 -->
+    <string name="selector_title">选择器配置</string>
+    <string name="selector_saved_list">已保存的域名规则</string>
+    <string name="selector_restore_default">恢复默认（wodushu）</string>
+    <string name="selector_field_domain">域名（如 www.wodushu.com）</string>
+    <string name="selector_field_catalog_list">目录列表容器选择器</string>
+    <string name="selector_field_catalog_item">目录条目选择器</string>
+    <string name="selector_field_title">章节标题选择器</string>
+    <string name="selector_field_content">正文容器选择器</string>
+    <string name="selector_field_paragraph">段落选择器</string>
+    <string name="selector_field_next_page">下一页链接选择器</string>
+    <string name="selector_field_catalog_pager">目录分页选择器（可选）</string>
+    <string name="selector_button_save">保存规则</string>
+    <string name="selector_button_test">测试选择器</string>
+    <string name="selector_test_url_hint">输入待测试页面 URL（目录页或正文页）</string>
+    <string name="selector_test_result_title">测试结果（不写入持久化）</string>
+    <string name="selector_test_catalog_count">目录条目数：%1$d</string>
+    <string name="selector_test_catalog_first">首条：%1$s</string>
+    <string name="selector_test_chapter_title">章节标题：%1$s</string>
+    <string name="selector_test_chapter_paragraphs">段落数：%1$d</string>
+    <string name="selector_test_next_url">下一页 URL：%1$s</string>
+    <string name="selector_interval_label">请求间隔（毫秒，800–5000，默认 1500）</string>
+    <string name="selector_rule_builtin">内置</string>
+    <string name="selector_rule_delete">删除</string>
+    <string name="selector_toast_saved">规则已保存</string>
+    <string name="selector_toast_restored">已恢复为内置默认规则</string>
+    <string name="selector_toast_deleted">规则已删除</string>
+    <string name="selector_interval_saved">请求间隔已保存</string>
+    <string name="toast_export_success">TXT 已导出到所选位置</string>
+    <string name="toast_share_temp_failed">临时分享文件写入失败</string>
+    <string name="toast_url_empty">请先输入页面 URL</string>
+
+    <!-- v0.2 批量模式 -->
+    <string name="mode_single">单章抓取</string>
+    <string name="mode_range">指定范围</string>
+    <string name="mode_full">全量目录</string>
+    <string name="batch_catalog_hint">目录页 URL</string>
+    <string name="batch_catalog_button">解析目录</string>
+    <string name="batch_start_hint">起点（序号或 URL）</string>
+    <string name="batch_end_hint">终点（序号或 URL）</string>
+    <string name="batch_list_title">章节列表（点击条目可设为起点/终点）</string>
+    <string name="batch_status_preparing">准备中…</string>
+    <string name="batch_status_pending">待抓</string>
+    <string name="batch_status_running">抓取中</string>
+    <string name="batch_status_success">成功</string>
+    <string name="batch_status_failed">失败</string>
+    <string name="batch_status_skipped">跳过</string>
+    <string name="batch_item_words">字数 %1$d</string>
+    <string name="batch_button_start">开始批量</string>
+    <string name="batch_button_stop">停止</string>
+    <string name="batch_button_export_chapter">导出本章</string>
+    <string name="batch_button_set_start">设为起点</string>
+    <string name="batch_button_set_end">设为终点</string>
+    <string name="batch_button_export_merged">合并导出</string>
+    <string name="batch_button_share">分享</string>
+    <string name="batch_progress_format">%1$d / %2$d</string>
+    <string name="batch_counts_format">成功 %1$d · 失败 %2$d · 跳过 %3$d</string>
+    <string name="batch_merged_file_prefix">章节合集</string>
+    <string name="batch_channel_name">章节抓取进度</string>
+    <string name="batch_channel_desc">批量串行抓取时的进度通知</string>
+    <string name="batch_notif_title">批量抓取 %1$d/%2$d</string>
+    <string name="batch_notif_text">成功 %1$d · 失败 %2$d · 跳过 %3$d</string>
+    <string name="batch_notif_done_title">批量抓取结束</string>
+    <string name="batch_notif_done_text">成功 %1$d · 失败 %2$d · 跳过 %3$d</string>
+    <string name="batch_compliance_title">批量抓取合规确认</string>
+    <string name="batch_compliance_body">本次将按目录串行抓取所选章节，默认低速（间隔 %1$d ms，下限 800ms）。\n\n1. 仅限个人学习与技术验证，不商用、不二次发布或传播全文；\n2. 请遵守站点服务条款与 robots 提示，尊重著作权；\n3. 失败章节最多重试 3 轮，仍失败将保留为失败状态；\n4. 抓取内容仅存于本机，不涉及云端、账号或阅读器。</string>
+    <string name="batch_compliance_confirm">确认开始</string>
+    <string name="batch_compliance_cancel">取消</string>
+    <string name="batch_permission_hint">未授予通知权限，批量进度将不在通知栏展示，可继续在本页查看进度。</string>
+    <string name="batch_empty_catalog">请先解析目录</string>
+    <string name="batch_range_invalid">起点/终点无法定位：%1$s</string>
+    <string name="batch_selector_tutorial">选择器教程</string>
+
+    <!-- v0.2 选择器教程（离线） -->
+    <string name="tutorial_title">选择器教程（离线）</string>
+    <string name="tutorial_intro">本页为内置离线说明，不发起网络请求；以下字段与「选择器配置」一一对应。</string>
+    <string name="tutorial_field_domain">① 域名（只填 host）</string>
+    <string name="tutorial_field_domain_desc">填写站点主机名，例如 www.wodushu.com，不要带 https://、路径或末尾斜杠。规则按 host 匹配；未命中时回退内置 wodushu 规则。</string>
+    <string name="tutorial_field_catalog_list">② 目录列表容器选择器</string>
+    <string name="tutorial_field_catalog_list_desc">目录页中包裹章节链接列表的容器元素，默认 #chapter_list。</string>
+    <string name="tutorial_field_catalog_item">③ 目录条目选择器</string>
+    <string name="tutorial_field_catalog_item_desc">列表容器内的章节条目（通常是链接 a），默认 li a。</string>
+    <string name="tutorial_field_title">④ 章节标题选择器</string>
+    <string name="tutorial_field_title_desc">正文页中章节标题所在元素，默认 h1.title。</string>
+    <string name="tutorial_field_content">⑤ 正文容器选择器（最关键）</string>
+    <string name="tutorial_field_content_desc">包裹正文段落的容器元素，默认 #content；该选择器不命中时正文会为空。</string>
+    <string name="tutorial_field_paragraph">⑥ 段落选择器</string>
+    <string name="tutorial_field_paragraph_desc">正文容器内的段落元素，默认 p。</string>
+    <string name="tutorial_field_next_page">⑦ 下一页链接选择器</string>
+    <string name="tutorial_field_next_page_desc">同章续页链接，内置 .section-opt a:contains(下一页), .section-opt a:contains(下一章)。同一 chapterId 的续页会自动合并；跳转到其他章节的链接会停止。</string>
+    <string name="tutorial_field_catalog_pager">⑧ 目录分页选择器（可选）</string>
+    <string name="tutorial_field_catalog_pager_desc">目录多页时的下一页链接，通用示例 select option, a.index-container-btn；wodushu 内置 a:contains(下一页)。留空则不翻目录页。</string>
+    <string name="tutorial_section_inspect">如何在浏览器里检查定位</string>
+    <string name="tutorial_section_inspect_desc">打开目标页面 → 右键正文（或标题）→「检查/审查元素」→ 在开发者工具中对照父级容器的 id/class，把对应的 CSS 选择器填入配置页；可用 Elements 面板高亮确认命中范围。</string>
+    <string name="tutorial_section_test">用「测试选择器」验证</string>
+    <string name="tutorial_section_test_desc">在选择器配置页填入目录页 URL 后点「测试选择器」：目录页会回显命中条目数与首条标题；正文页会回显标题、段落数与下一页 URL。核对数量与内容符合预期后再保存规则。</string>
+    <string name="tutorial_section_save">保存后如何生效</string>
+    <string name="tutorial_section_save_desc">规则按域名保存，保存后该域名的目录/章节抓取自动使用对应规则；未配置的域名回退内置默认规则。</string>
+    <string name="tutorial_section_troubleshoot">常见报错排查</string>
+    <string name="tutorial_trouble_selector_miss">SELECTOR_MISS：选择器未命中，页面结构可能已改版，重新检查元素后调整对应选择器。</string>
+    <string name="tutorial_trouble_empty">正文为空：多为正文容器（⑤）或段落（⑥）选择器不匹配，确认 #content 内确实包含 p 段落。</string>
+    <string name="tutorial_trouble_paragraphs0">段落数为 0：容器命中但段落选择器未命中，检查段落元素标签是否为 p。</string>
+    <string name="tutorial_trouble_pager">分页未合并或误并：检查下一页选择器（⑦）；同章 _2/_3 续页应合并，异章链接必须停止。</string>
+
+    <!-- v0.3 暂停 / 继续 / 断网 -->
+    <string name="batch_button_pause">暂停</string>
+    <string name="batch_button_resume">继续</string>
+    <string name="batch_paused_user">已暂停（手动）</string>
+    <string name="batch_paused_network_down">网络已断开，已自动暂停；恢复网络后点击「继续」</string>
+    <string name="batch_paused_generic">已暂停</string>
+    <string name="batch_notif_title_idle">批量抓取</string>
+    <string name="batch_network_restored">网络已恢复，点击「继续」开始抓取</string>
+    <string name="batch_auto_resume_label">网络恢复后自动继续</string>
+
+    <!-- v0.3 目录搜索 / 跳转 -->
+    <string name="batch_search_hint">搜索标题或序号（如 123 / 第123章）</string>
+    <string name="batch_search_count">匹配 %1$d 章</string>
+    <string name="batch_search_clear">清除</string>
+    <string name="batch_search_jump">跳到</string>
+
+    <!-- v0.3 选择器批量导入 / 导出 -->
+    <string name="selector_import">导入</string>
+    <string name="selector_export">导出</string>
+    <string name="selector_import_title">批量导入选择器</string>
+    <string name="selector_import_placeholder">在此粘贴规则文本，多个站点用 --- 分隔；格式见教程「批量导入/导出格式」。</string>
+    <string name="selector_import_summary">成功 %1$d 套；跳过 %2$d；错误 %3$d 处</string>
+    <string name="selector_import_conflict_title">规则已存在：%1$s</string>
+    <string name="selector_import_conflict_overwrite">覆盖</string>
+    <string name="selector_import_conflict_skip">跳过</string>
+    <string name="selector_import_conflict_rename">另存为新规则</string>
+    <string name="selector_import_new_domain">新域名（需改为真实 host）</string>
+    <string name="selector_export_title">导出选择器规则</string>
+    <string name="selector_copy">复制</string>
+    <string name="selector_copied">已复制到剪贴板</string>
+    <string name="selector_import_empty">未解析到有效规则，请检查格式后重试。</string>
+    <string name="selector_import_done">导入完成：%1$d 套规则已保存</string>
+    <string name="selector_import_result_title">导入结果</string>
+    <string name="selector_import_result_errors">解析错误明细</string>
+    <string name="selector_import_result_filled">默认补齐字段</string>
+    <string name="selector_import_result_none">无</string>
+    <string name="batch_jump_invalid">请输入有效序号，如 123 或 第123章</string>
+
+    <!-- v0.3 教程：批量导入/导出格式 -->
+    <string name="tutorial_section_batch_format">批量导入/导出格式</string>
+    <string name="tutorial_batch_format_desc">可在选择器配置页「导入」粘贴多套规则文本，或「导出」复制当前全部规则。块之间用一行 ---（至少三个连字符）或 [域名] 方括号头分隔；字段行写「键=值」或「键: 值」，空行与 # 开头的注释忽略。</string>
+    <string name="tutorial_batch_format_example"># 站点示例
+[www.example.com]
+域名=www.example.com
+目录列表容器=#chapter_list
+目录条目=li a
+章节标题=h1.title
+正文容器=#content
+段落=p
+下一页链接=a:contains(下一页)
+目录分页=a:contains(下一页)
+
+---
+域名=another.example.org
+catalogListSelector=.book-catalog
+catalogItemSelector=.catalog-item
+titleSelector=h2
+contentSelector=.article-content
+paragraphSelector=p
+nextPageSelector=a.next</string>
+    <string name="tutorial_batch_format_keys">键名对照：域名 domain/域名；目录列表容器 catalogContainer/目录列表容器选择器；目录条目 catalogItem/目录条目选择器；章节标题 titleSelector/章节标题；正文容器 contentContainer/正文容器选择器；段落 paragraphSelector/段落选择器；下一页 nextPageSelector/下一页链接选择器；目录分页 catalogPager/目录分页选择器（可选）。</string>
+    <string name="tutorial_batch_format_notes">域名会自动规范化：去掉协议、路径与末尾斜杠并转小写（保留 www. 前缀）。同名规则冲突时可选择覆盖、跳过或另存为新规则；另存的域名需改成真实 host。单个坏块不影响其他块，错误信息会带行号与字段名。</string>
+</resources>

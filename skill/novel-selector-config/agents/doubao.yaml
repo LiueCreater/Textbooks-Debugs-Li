@@ -1,0 +1,7 @@
+interface:
+  display_name: "小说爬虫选择器生成"
+  short_description: "给小说站链接，生成安卓抓取App可导入的选择器配置"
+  default_prompt: "使用 $novel-selector-config 帮我完成……"
+
+policy:
+  allow_implicit_invocation: true
